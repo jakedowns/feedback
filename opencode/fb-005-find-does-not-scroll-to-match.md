@@ -1,6 +1,6 @@
 # FB-005 · Cmd+F does not scroll to the match
 
-[← Back to the index](opencode-feedback.md)
+[← Back to the index](README.md)
 
 | Field | Value |
 | --- | --- |

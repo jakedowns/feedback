@@ -1,6 +1,6 @@
 # FB-002 · Permission request panel needs to be scrollable when a large script is posted
 
-[← Back to the index](opencode-feedback.md)
+[← Back to the index](README.md)
 
 | Field | Value |
 | --- | --- |
@@ -9,8 +9,10 @@
 | **Build** | 2.4.2 · desktop app 2.4.4 |
 | **Area** | opencode · permissions / approvals |
 | **Type** | bug |
-| **Status** | `draft` |
+| **Status** | `commented` |
 | **Environment** | [`fb-002-scrollable-permission-panel.env.json`](fb-002-scrollable-permission-panel.env.json) |
+
+**Re-open request:** [comment on #15497](https://github.com/anomalyco/opencode/issues/15497#issuecomment-7389851382) with the current repro and screenshot. No new issue filed.
 
 **Upstream:** [![#15497](https://img.shields.io/github/issues/detail/state/anomalyco/opencode/15497?style=flat-square&label=%2315497&logo=github)](https://github.com/anomalyco/opencode/issues/15497) [![#15499](https://img.shields.io/github/issues/detail/state/anomalyco/opencode/15499?style=flat-square&label=%2315499&logo=git-pull-request)](https://github.com/anomalyco/opencode/pull/15499)
 
@@ -90,4 +92,4 @@ decision.
 
 ---
 
-[← Back to the index](opencode-feedback.md)
+[← Back to the index](README.md)

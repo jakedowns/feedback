@@ -8,7 +8,7 @@ OpenCode (Rune), kept as one page per entry instead of scattered session history
 ```
 AGENTS.md                      ← this file (rules for every contributor)
 opencode/
-  opencode-feedback.md         ← index: one row per entry + live upstream chips
+  README.md                    ← index: one row per entry + live upstream chips
   fb-###-<slug>.md             ← one page per entry, self-contained
   fb-###-<slug>.env.json       ← environment sidecar for that entry
   env.schema.json              ← schema every sidecar is validated against

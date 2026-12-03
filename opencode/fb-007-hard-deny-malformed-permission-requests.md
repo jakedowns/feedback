@@ -1,6 +1,6 @@
 # FB-007 · Hard-deny malformed permission requests, especially `*` read escalations
 
-[← Back to the index](opencode-feedback.md)
+[← Back to the index](README.md)
 
 | Field | Value |
 | --- | --- |

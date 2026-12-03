@@ -1,6 +1,6 @@
 # FB-004 · Capability-scoped recipe tools instead of approving a whole interpreter
 
-[← Back to the index](opencode-feedback.md)
+[← Back to the index](README.md)
 
 | Field | Value |
 | --- | --- |
@@ -11,6 +11,8 @@
 | **Type** | feature request |
 | **Status** | `draft` |
 | **Environment** | [`fb-004-capability-recipe-tools.env.json`](fb-004-capability-recipe-tools.env.json) |
+
+**Filing:** local draft only — deliberately not filed upstream for now. See the [duplication verdict](research/fb-upstream-links.md#fb-004).
 
 **Upstream:** [![#48411](https://img.shields.io/github/issues/detail/state/anomalyco/opencode/48411?style=flat-square&label=%2348411&logo=github)](https://github.com/anomalyco/opencode/issues/48411) [![#54008](https://img.shields.io/github/issues/detail/state/anomalyco/opencode/54008?style=flat-square&label=%2354008&logo=github)](https://github.com/anomalyco/opencode/issues/54008) [![#64093](https://img.shields.io/github/issues/detail/state/anomalyco/opencode/64093?style=flat-square&label=%2364093&logo=git-pull-request)](https://github.com/anomalyco/opencode/pull/64093)
 
@@ -127,4 +129,4 @@ the first place; isolation remains mandatory for anything that does run.
 
 ---
 
-[← Back to the index](opencode-feedback.md)
+[← Back to the index](README.md)

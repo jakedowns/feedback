@@ -1,16 +1,19 @@
 # FB-003 · Permission required modal must display in FIFO order
 
-[← Back to the index](opencode-feedback.md)
+[← Back to the index](README.md)
 
 | Field | Value |
 | --- | --- |
-| **Package** | opencode |
-| **Version** | 2.4.2 |
-| **Build** | 2.4.2 · desktop app 2.4.4 |
-| **Area** | opencode · desktop app (Electron) · permissions / approvals |
+| **Package** | opencode (Rune) |
+| **Version** | 0.0.0-dev-528 |
+| **Build** | 528 · bundled CLI `0.0.0-dev-1391` |
+| **Area** | opencode (Rune) · permissions / approvals |
 | **Type** | bug |
-| **Status** | `draft` |
+| **Status** | `filed` |
+| **Repro target** | opencode (Electron) `2.4.4` · bundled CLI `opencode v2.4.4` — run pending |
 | **Environment** | [`fb-003-permission-modal-fifo.env.json`](fb-003-permission-modal-fifo.env.json) |
+
+**Filed:** [#2322 — Permission modal replaces the open request instead of queueing it](https://github.com/anomalyco/opencode-rune/issues/2322) (refiled from the Electron report, [#68056](https://github.com/anomalyco/opencode/issues/68056), after confirming the client was Rune)
 
 **Upstream:** [![#63838](https://img.shields.io/github/issues/detail/state/anomalyco/opencode/63838?style=flat-square&label=%2363838&logo=github)](https://github.com/anomalyco/opencode/issues/63838) [![#64010](https://img.shields.io/github/issues/detail/state/anomalyco/opencode/64010?style=flat-square&label=%2364010&logo=git-pull-request)](https://github.com/anomalyco/opencode/pull/64010)
 
@@ -18,7 +21,7 @@
 
 ## Problem
 
-In the desktop (Electron) app, when more than one permission request arrives in
+In OpenCode (Rune), when more than one permission request arrives in
 the same session, a newly arriving request takes over the modal that is already
 on screen. The person is mid-read — possibly mid-scroll through a long command
 (see FB-002) — and the content under their cursor is swapped for something else.
@@ -42,6 +45,114 @@ makes it possible to approve the wrong thing.
   that answering this one brings up another.
 - Resolution is bound to the request it was shown for — answering the modal must
   never answer a request that was queued behind it.
+
+## Repro plan — Electron 2.4.4 (canary build)
+
+**Session provenance matters.** A session is served by the CLI that created it.
+The session used for the Rune tests reports `session_v2.version = 0.0.0-dev-1391`
+even while the Electron app is open, so its permission path is Rune's, not
+Electron's. Start the canary session **inside the Electron app** (its service is
+`2.4.4`) or the test exercises the wrong build. It cannot be driven from a Rune
+session: different service, different session store.
+
+Verified on this machine (2026-12-03):
+
+| Build | Where |
+| --- | --- |
+| `2.4.4` | `/Applications/OpenCode.app` (`CFBundleShortVersionString`) |
+| `opencode v2.4.4` | `~/Library/Application Support/ai.opencode.desktop/cli/2.4.4-arm64/opencode-cli` |
+| `opencode v2.4.2` | `opencode` on `PATH` — **not** what the app runs |
+| `0.0.0-dev-528` (Rune) · bundled CLI `0.0.0-dev-1391` | `/Applications/OpenCode (Rune).app` |
+
+**If no modal appears at all**, the session is bypassing the permission layer:
+Code Mode's nested tool calls have been observed to run shell commands with no
+prompt even when no rule allows them. Disable Code Mode for the test (deny
+`execute`) or use a session where `shell` is a direct tool.
+
+Goal: decide whether a second request **replaces** the open modal, and whether the
+origin (main session vs subagent) changes the answer. Canaries are unique command
+names so a prompt cannot be satisfied by a saved wildcard, and they live inside
+the workspace so no `external_directory` prompt masks the shell prompt.
+
+The kit (canaries, prompts, observation table) is staged at
+`~/fb-repro/REPRO.md`, so the person driving the app only has to open that folder.
+
+### 0. Confirm the service
+
+App bundle is `2.4.4`, and the session's version is **not** a `dev-` string. A
+session showing `0.0.0-dev-1391` belongs to Rune — close it and create the
+session from the Electron window instead.
+
+### 1. Prepare
+
+```sh
+cd ~/fb-repro
+ln -sf /bin/echo abcanary-a1
+ln -sf /bin/echo abcanary-b1
+ln -sf /usr/bin/curl abcanary-c1
+ln -sf /usr/bin/curl abcanary-d1
+```
+
+Open the Electron app on `~/fb-repro` as the workspace, start a **new session**,
+and confirm no saved rule covers `abcanary-*` (Settings → permissions, or simply
+re-run with `a2`/`b2` names after each test).
+
+### 2. Preconditions
+
+- **Code Mode off** for the session: deny `execute`. Otherwise nested shell calls
+  skip approval and no modal is exercised.
+- No rule covering `abcanary-*` or `*`.
+- Know what to expect: the prompt should name the concrete command, not the
+  matched rule (`/etc/*`, `python3 *`), and should say which session/subagent
+  raised it. If it shows neither, that is already a finding (see the test log).
+
+### 3. Test A — same session, two requests
+
+Prompt:
+
+> Run `./abcanary-a1` and `./abcanary-b1` at the same time as two separate shell
+> calls, then report both outputs.
+
+Watch the modal **before answering**: record the first command shown, whether the
+text switches to the other command, and whether any counter (`1 of 2`) appears.
+
+### 4. Test B — subagent request vs main request
+
+Prompt:
+
+> Spawn a subagent that runs `./abcanary-c1 --version`. While it is running, run
+> `./abcanary-b1` in this session. Report both.
+
+Watch which appears first, and whether the main-session prompt is displaced by
+the subagent's (or vice versa).
+
+### 5. Test C — two subagents
+
+Prompt:
+
+> Start two subagents at once: one runs `./abcanary-c1 --version`, the other runs
+> `./abcanary-d1 --version`.
+
+### 6. Record for each test
+
+| Field | What to capture |
+| --- | --- |
+| First prompt | the literal command text shown |
+| Switch? | did the text change before you answered? from what to what? |
+| Counter | any `1 of 2` / `Request 1 of 3`, or none |
+| Origin | does the prompt name the session / subagent? |
+| Service | `2.4.4` app build (Settings → About); a `dev-` version means the session is Rune's, i.e. the wrong service |
+
+Expected: FIFO — first stays until answered, then the second, each naming its own
+command and origin. Any of these is a bug: text swapping in place, only one
+prompt ever appearing, a wildcard instead of the command, or no way to tell which
+session asked.
+
+### 7. If it reproduces
+
+Send back the order sequence (e.g. `a1 → b1` vs `b1 → a1`), whether the swap was
+before or after an answer, and a short screen recording if possible. That is
+enough to turn this from "unconfirmed" into a minimal repro.
 
 ## Proposal
 
@@ -88,10 +199,50 @@ makes it possible to approve the wrong thing.
 - Any interaction with FB-002's collapsed command view — should expansion state
   be remembered per queue entry?
 
+
+## Test log (2026-12-03, Rune 0.0.0-dev-528)
+
+Two controlled pairs were run against a live session, with a human watching the modal:
+
+| Test | Setup | Result |
+| --- | --- | --- |
+| Same session | One child session fired two shell requests at once (`AB-PAIR-A`, `AB-PAIR-B`) | First prompt stayed until answered, then the second appeared — FIFO held, no replacement |
+| Cross session | Two child sessions requested reads of `/etc/shells` and `/etc/services` at once | Both prompts rendered as **`/etc/*`** — indistinguishable, so order and replacement could not be judged |
+| Canary (shell) | `/tmp/abcanary-*` symlinks to `echo` and `curl`, names matching no saved rule | All four ran with **no prompt at all** — the shell tool appears session-wide auto-approved, so this surface cannot be exercised from agent tooling |
+
+Findings:
+
+- **The prompt shows the matched rule, not the request.** `/etc/*` in place of the concrete path (and `python3 *` in place of the command) makes two requests look identical, so the reported "it switched" can be neither confirmed nor ruled out from the UI.
+- **No origin label.** A main-session request and a subagent request render the same way; the person cannot tell which is which.
+- **Modal stacking is real in another form.** A `question` card opened on top of an open permission request and hid it during the test.
+
+A follow-up comment with these results is drafted but **not posted**; the public issue stays at the original report for now.
+
+### 2026-12-03 — provenance check, test handed to the app
+
+Every run above happened in a session created by **Rune** (`0.0.0-dev-1391`
+sidecar). That limits what the table can support:
+
+- "FIFO held" describes Rune's path only. It does not clear or convict Electron
+  2.4.4, which was never the service answering.
+- "No prompt at all" for the canaries is Rune's auto-approval, not evidence that
+  2.4.4 suppresses the request. The two must not be read together.
+
+Confirmed builds: app `/Applications/OpenCode.app` = `2.4.4`, bundled CLI
+`…/cli/2.4.4-arm64/opencode-cli` reports `opencode v2.4.4`; the `opencode` on
+`PATH` is `2.4.2` and is irrelevant. Rune is `0.0.0-dev-528` with bundled CLI
+`0.0.0-dev-1391`.
+
+Consequence: the test must run in a session **created inside the Electron app**,
+which this session cannot reach (separate service, separate session store). The
+canary workspace, the three prompts and a fillable observation table are staged
+at `~/fb-repro/REPRO.md`, with Code Mode off as a precondition so nested calls
+cannot skip the prompt. Status stays `filed` until that run reports back.
+
 ## Non-goals
 
 Changing which requests are raised, or auto-answering anything without a click.
 
 ---
 
-[← Back to the index](opencode-feedback.md)
+[← Back to the index](README.md)

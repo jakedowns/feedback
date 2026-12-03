@@ -1,6 +1,6 @@
 # FB-001 · Permission prompts should offer to remember the answer
 
-[← Back to the index](opencode-feedback.md)
+[← Back to the index](README.md)
 
 | Field | Value |
 | --- | --- |
@@ -9,8 +9,10 @@
 | **Build** | 2.4.2 · desktop app 2.4.4 |
 | **Area** | opencode · permissions / approvals |
 | **Type** | feature request |
-| **Status** | `draft` |
+| **Status** | `filed` |
 | **Environment** | [`fb-001-permission-prompts-remember-the-answer.env.json`](fb-001-permission-prompts-remember-the-answer.env.json) |
+
+**Filed:** [#68055 — Offer to widen a permission rule after repeated identical approvals](https://github.com/anomalyco/opencode/issues/68055)
 
 **Upstream:** [![#59623](https://img.shields.io/github/issues/detail/state/anomalyco/opencode/59623?style=flat-square&label=%2359623&logo=github)](https://github.com/anomalyco/opencode/issues/59623) [![#61465](https://img.shields.io/github/issues/detail/state/anomalyco/opencode/61465?style=flat-square&label=%2361465&logo=github)](https://github.com/anomalyco/opencode/issues/61465) [![#49165](https://img.shields.io/github/issues/detail/state/anomalyco/opencode/49165?style=flat-square&label=%2349165&logo=github)](https://github.com/anomalyco/opencode/issues/49165)
 
@@ -115,4 +117,4 @@ semantics for rules the user has explicitly configured.
 
 ---
 
-[← Back to the index](opencode-feedback.md)
+[← Back to the index](README.md)

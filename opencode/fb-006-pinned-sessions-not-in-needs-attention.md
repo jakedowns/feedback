@@ -1,6 +1,6 @@
 # FB-006 · Pinned sessions never appear in Needs attention
 
-[← Back to the index](opencode-feedback.md)
+[← Back to the index](README.md)
 
 | Field | Value |
 | --- | --- |

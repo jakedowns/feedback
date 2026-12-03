@@ -57,6 +57,15 @@ schemas and hashes, and per-tool network/read/write declarations are all
 unfiled. **Action:** keep the local draft only; no upstream filing at this
 time.
 
+## Actions taken (2026-12-03)
+
+| Entry | Verdict | Action | Artifact |
+| --- | --- | --- | --- |
+| FB-001 | file (extension, not duplicate) | New issue in `anomalyco/opencode` | [#68055](https://github.com/anomalyco/opencode/issues/68055) |
+| FB-002 | duplicate of #15497 | Re-open request as a comment on the closed issue | [#15497 comment](https://github.com/anomalyco/opencode/issues/15497#issuecomment-7389851382) |
+| FB-003 | file narrowly (remaining slice) | New issue in `anomalyco/opencode-rune` (refiled after the client was confirmed) | [#2322](https://github.com/anomalyco/opencode-rune/issues/2322) |
+| FB-004 | not a duplicate | Kept as a local draft only; deliberately not filed | — |
+
 ## JSON evidence
 
 ```json

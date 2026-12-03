@@ -18,9 +18,9 @@ were on. See [`env.schema.json`](env.schema.json).
 
 | ID | Area | Type | Title | Status | Upstream | Verdict | Screenshot |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| [FB-001](fb-001-permission-prompts-remember-the-answer.md) | opencode 2.4.2 | feature request | Permission prompts should offer to remember the answer once you keep giving it | draft | [![#59623][b1]][l1] [![#61465][b2]][l2] [![#49165][b3]][l3] | [verdict](research/fb-upstream-links.md#fb-001) | — |
-| [FB-002](fb-002-scrollable-permission-panel.md) | opencode 2.4.2 | bug | Permission request panel needs to be scrollable when a large script is posted | draft | [![#15497][b4]][l4] [![#15499][b5]][l5] | [verdict](research/fb-upstream-links.md#fb-002) | <img src="images/fb-002-permission-panel-scroll.jpg" width="240" alt="permission requested panel needs to be scrollable when a large script is posted e.g. blender mcp python script in screenshot"> |
-| [FB-003](fb-003-permission-modal-fifo.md) | opencode 2.4.2 | bug | Desktop app: permission required modals must display in FIFO order, never superseding the open one | draft | [![#63838][b6]][l6] [![#64010][b7]][l7] | [verdict](research/fb-upstream-links.md#fb-003) | — |
+| [FB-001](fb-001-permission-prompts-remember-the-answer.md) | opencode 2.4.2 | feature request | Permission prompts should offer to remember the answer once you keep giving it | filed | [![#59623][b1]][l1] [![#61465][b2]][l2] [![#49165][b3]][l3] [![#68055][b19]][l19] | [verdict](research/fb-upstream-links.md#fb-001) | — |
+| [FB-002](fb-002-scrollable-permission-panel.md) | opencode 2.4.2 | bug | Permission request panel needs to be scrollable when a large script is posted | commented | [![#15497][b4]][l4] [![#15499][b5]][l5] [comment](https://github.com/anomalyco/opencode/issues/15497#issuecomment-7389851382) | [verdict](research/fb-upstream-links.md#fb-002) | <img src="images/fb-002-permission-panel-scroll.jpg" width="240" alt="permission requested panel needs to be scrollable when a large script is posted e.g. blender mcp python script in screenshot"> |
+| [FB-003](fb-003-permission-modal-fifo.md) | opencode (Rune) 0.0.0-dev-528 | bug | Desktop app: permission required modals must display in FIFO order, never superseding the open one | filed | [![#63838][b6]][l6] [![#64010][b7]][l7] [![#2322][b21]][l21] | [verdict](research/fb-upstream-links.md#fb-003) | — |
 | [FB-004](fb-004-capability-recipe-tools.md) | opencode 2.4.2 | feature request | Capability-scoped recipe tools + argument-aware rules instead of approving a whole interpreter | draft | [![#48411][b8]][l8] [![#54008][b9]][l9] [![#64093][b10]][l10] | [verdict](research/fb-upstream-links.md#fb-004) | — |
 | [FB-005](fb-005-find-does-not-scroll-to-match.md) | opencode (Rune) 0.0.0-dev-528 | bug | Cmd+F find bar does not scroll the view to the active match | draft | [![#627][b11]][l11] [![#656][b12]][l12] | — | <img src="images/fb-005-find-not-scrolling.png" width="240" alt="find bar showing 1/2 for approve while the viewport stays on unrelated content"> |
 | [FB-006](fb-006-pinned-sessions-not-in-needs-attention.md) | opencode (Rune) 0.0.0-dev-528 | bug | Pinned sessions never appear in the Needs attention group | draft | [![#982][b13]][l13] [![#1189][b14]][l14] [![#65961][b15]][l15] | — | <img src="images/fb-006-pinned-sessions.png" width="240" alt="sidebar Recent list with pinned sessions and no Needs attention section"> |
@@ -77,8 +77,14 @@ the colour and text are its **live** GitHub state. Tokens seen here:
 [l17]: https://github.com/anomalyco/opencode/issues/47902
 [b18]: https://img.shields.io/github/issues/detail/state/anomalyco/opencode/63075?style=flat-square&label=%2363075&logo=github
 [l18]: https://github.com/anomalyco/opencode/issues/63075
+[b19]: https://img.shields.io/github/issues/detail/state/anomalyco/opencode/68055?style=flat-square&label=%2368055&logo=github
+[l19]: https://github.com/anomalyco/opencode/issues/68055
+[b20]: https://img.shields.io/github/issues/detail/state/anomalyco/opencode/68056?style=flat-square&label=%2368056&logo=github
+[l20]: https://github.com/anomalyco/opencode/issues/68056
+[b21]: https://img.shields.io/github/issues/detail/state/anomalyco/opencode-rune/2322?style=flat-square&label=%232322&logo=github
+[l21]: https://github.com/anomalyco/opencode-rune/issues/2322
 
-Status values: `draft` → `filed` (issue linked) → `accepted` / `declined` / `shipped`.
+Status values: `draft` → `filed` (issue linked) → `accepted` / `declined` / `shipped`, plus `commented` (a re-open request on an existing issue, no new issue).
 
 ---
 
