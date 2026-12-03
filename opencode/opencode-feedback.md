@@ -8,9 +8,11 @@ Each area has one file. The index below is the canonical list; details live unde
 
 ## Index
 
-| ID | Area | Type | Title | Status |
-| --- | --- | --- | --- | --- |
-| FB-001 | opencode | feature request | Permission prompts should offer to remember the answer once you keep giving it | draft |
+| ID | Area | Type | Title | Status | Screenshot |
+| --- | --- | --- | --- | --- | --- |
+| FB-001 | opencode | feature request | Permission prompts should offer to remember the answer once you keep giving it | draft | — |
+| FB-002 | opencode | bug | Permission request panel needs to be scrollable when a large script is posted | draft | <img src="images/fb-002-permission-panel-scroll.jpg" width="240" alt="permission requested panel needs to be scrollable when a large script is posted e.g. blender mcp python script in screenshot"> |
+| FB-003 | opencode | bug | Desktop app: permission required modals must display in FIFO order, never superseding the open one | draft | — |
 
 Status values: `draft` → `filed` (issue linked) → `accepted` / `declined` / `shipped`.
 
@@ -118,3 +120,163 @@ Notes on the original phrasing, before it goes upstream:
 
 Auto-approving anything without a click, or changing existing permission
 semantics for rules the user has explicitly configured.
+
+### FB-002 · Permission request panel needs to be scrollable when a large script is posted
+
+**Area:** opencode · permissions / approvals
+**Type:** bug
+**Status:** draft
+
+#### Problem
+
+When a permission is requested for a long command — a multi-line shell script,
+or a Blender MCP Python script pasted as one `python3 - <<'PY' … PY` heredoc —
+the request panel grows to fit the whole command instead of staying inside the
+window. The command body has no scroll container of its own, so on a normal
+sized window:
+
+- the tail of the command is cut off below the viewport;
+- the last lines run *under* the **Deny · Allow always · Allow once** button row,
+  so the person cannot read the part of the command nearest the decision;
+- the panel itself doesn't scroll, so there is no way to reach the hidden text
+  except resizing the window or making the app full-screen.
+
+A permission prompt is exactly the place where the user is expected to read what
+they are about to approve. Hiding the tail — which is where the destructive bit
+usually lives (`| sh`, `rm -rf`, the last shell step in a chained script) — is a
+correctness problem, not just a layout annoyance.
+
+#### Screenshot
+
+![permission requested panel needs to be scrollable when a large script is posted e.g. blender mcp python script in screenshot](images/fb-002-permission-panel-scroll.jpg)
+
+A Blender render/finishing script posted as a single shell command. The panel
+extends past the window, the bottom lines (`ffmpeg …`, `echo ok`) are covered by
+the action buttons, and no scrollbar is offered.
+
+#### Proposal
+
+1. **Give the command body its own scroll region.** Cap it at a fraction of the
+   viewport (e.g. `max-height: 50vh`, growing only while the window allows) and
+   make it the scrollable element, with a visible scrollbar that appears on
+   hover or when content overflows.
+2. **Pin the action row as a footer outside that scroll region**, so Deny /
+   Allow always / Allow once never move and never cover text. Add bottom padding
+   equal to the footer height so the last line is reachable, and a soft gradient
+   at the scroll boundary so it's obvious more content exists.
+3. **Collapse the command by default when it is long.** Show the first ~10 lines
+   plus a "… 74 more lines" expander, and keep the footer visible in both states.
+   Truncation must show **head *and* tail** (first N and last N lines), never
+   only the head, so the end of a chained script is still reviewable at a glance.
+4. **Report the size** next to the title: `Run shell commands · 96 lines`, so the
+   person knows how much there is before expanding.
+5. **Keyboard and wrapping.** PageUp/PageDown and wheel/trackpad scroll the
+   command body only; the dialog still closes on Esc. Long single lines wrap at
+   the panel width rather than clipping horizontally.
+
+#### Acceptance criteria
+
+- A 200-line command never pushes the action row off-screen, at any window
+  height down to the app's documented minimum.
+- The command body scrolls independently and always shows a scrollbar when it
+  overflows.
+- The collapsed summary states the total line count and can be expanded without
+  the footer jumping around.
+- The final line of the command is readable while the buttons are visible.
+- Deny is reachable by keyboard without scrolling the command body.
+
+#### Open questions
+
+- Should the collapsed view default to on for every long command, or only above
+  a threshold (e.g. 15 lines / 1200 characters)?
+- Does the same overflow happen in the CLI/TUI prompt and in the web app, or is
+  this desktop-layout specific?
+- Should very long *outputs* in the same panel (e.g. tool result previews) use
+  the same scroll/footer treatment for consistency?
+
+#### Non-goals
+
+Changing what a command does, or making the prompt dismissible without a
+decision.
+
+### FB-003 · Permission required modal must display in FIFO order
+
+**Area:** opencode · desktop app (Electron) · permissions / approvals
+**Type:** bug
+**Status:** draft
+
+#### Problem
+
+In the desktop (Electron) app, when more than one permission request arrives in
+the same session, a newly arriving request takes over the modal that is already
+on screen. The person is mid-read — possibly mid-scroll through a long command
+(see FB-002) — and the content under their cursor is swapped for something else.
+The request they were answering is pushed aside, and it is no longer obvious
+which request the buttons currently apply to.
+
+That is a correctness problem, not just an annoyance: **Allow once** is a
+decision about a specific command, and a modal that silently changes its payload
+makes it possible to approve the wrong thing.
+
+#### Expected behaviour
+
+- The modal is a **single-slot, first-in-first-out queue**. The request that
+  arrived first is displayed first and stays displayed until it is resolved
+  (allowed, denied, or cancelled by its session ending).
+- A request arriving while a modal is open does **not** replace it, does not
+  steal focus, and does not reset its scroll position or expander state.
+- Queued requests wait and are shown one at a time, in arrival order, as each
+  earlier one is answered.
+- The queue is visible: a counter on the modal (`Request 1 of 3`) makes it clear
+  that answering this one brings up another.
+- Resolution is bound to the request it was shown for — answering the modal must
+  never answer a request that was queued behind it.
+
+#### Proposal
+
+1. Per-session FIFO queue of pending permission requests in the main process;
+   the renderer subscribes to the head of the queue only.
+2. Answering the head pops it and reveals the next one; if the queue is empty the
+   modal closes and focus returns to where it was before the first prompt.
+3. Queue badge + "3 waiting" line in the header; keep the buttons in the same
+   place between requests so muscle memory doesn't misfire.
+4. Do not animate the payload swap in a way that suggests it is the same request;
+   a brief "next request" transition is enough.
+5. If the same session queues several requests for the *same* command, keep them
+   distinct entries rather than collapsing them — the FIFO order is the contract.
+
+#### Edge cases
+
+- Session ends / is interrupted while its request is queued: drop the queued
+  entries for that session without showing them.
+- Request cancelled (timeout or abort): it leaves the queue without stealing the
+  display from the current head.
+- Window closed and reopened with requests still pending: the queue survives and
+  still shows in arrival order.
+- Multiple sessions pending at once: this entry only specifies same-session
+  ordering; cross-session ordering is an open question below.
+
+#### Acceptance criteria
+
+- Two requests fired back-to-back in one session produce two modal displays in
+  the order they were raised; the second never appears before the first is
+  answered.
+- The modal's scroll position and expanded/collapsed state do not change while
+  it is the one being displayed.
+- Answering a modal always resolves the request currently displayed, never a
+  queued one.
+- Counter reflects the true number of pending requests for that session.
+
+#### Open questions
+
+- Should the queue be global across sessions (one app-level FIFO) or one queue
+  per session with the app picking one session to show? Global FIFO is simpler
+  to reason about, but a long queue in one session could starve another.
+- Should queued requests be inspectable ahead of time (a small "up next" list) or
+  is the counter enough?
+- Any interaction with FB-002's collapsed command view — should expansion state
+  be remembered per queue entry?
+
+#### Non-goals
+
+Changing which requests are raised, or auto-answering anything without a click.
