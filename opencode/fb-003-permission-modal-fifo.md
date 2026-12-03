@@ -10,7 +10,7 @@
 | **Area** | opencode (Rune) · permissions / approvals |
 | **Type** | bug |
 | **Status** | `filed` |
-| **Repro target** | opencode (Electron) `2.4.4` · bundled CLI `opencode v2.4.4` — reproduced 2026-12-03 as stacked cards |
+| **Repro target** | opencode (Electron) `2.4.4` · bundled CLI `opencode v2.4.4` — stacking observed, re-run with distinct commands pending |
 | **Environment** | [`fb-003-permission-modal-fifo.env.json`](fb-003-permission-modal-fifo.env.json) |
 
 **Filed:** [#2322 — Permission modal replaces the open request instead of queueing it](https://github.com/anomalyco/opencode-rune/issues/2322) (refiled from the Electron report, [#68056](https://github.com/anomalyco/opencode/issues/68056), after confirming the client was Rune)
@@ -97,11 +97,20 @@ session from the Electron window instead.
 
 ```sh
 cd ~/fb-repro
-ln -sf /bin/echo abcanary-a1
-ln -sf /bin/echo abcanary-b1
-ln -sf /usr/bin/curl abcanary-c1
-ln -sf /usr/bin/curl abcanary-d1
+mkdir -p one two
+ln -sf /bin/echo one/abcanary-alpha
+ln -sf /bin/echo two/abcanary-beta
+ln -sf /usr/bin/curl one/abcanary-gamma
+ln -sf /usr/bin/curl two/abcanary-delta
 ```
+
+**One directory per racer, and pass a per-run tag.** A shell card renders the
+whole command line — path *and* arguments — so `./one/abcanary-alpha --run=A1` is
+identifiable where two `abcanary-*` names in one folder were not. Directory cards
+are the exception: they render the matched pattern, so two paths under the same
+folder look identical even when the requests differ. Keep the canaries inside the
+workspace (an `external_directory` prompt would otherwise mask the shell prompt)
+and always invoke them by their folder-qualified path.
 
 Open the Electron app on `~/fb-repro` as the workspace, start a **new session**,
 and confirm no saved rule covers `abcanary-*` (Settings → permissions, or simply
@@ -112,51 +121,53 @@ re-run with `a2`/`b2` names after each test).
 - **Code Mode off** for the session: deny `execute`. Otherwise nested shell calls
   skip approval and no modal is exercised.
 - No rule covering `abcanary-*` or `*`.
-- Know what to expect: the prompt should name the concrete command, not the
-  matched rule (`/etc/*`, `python3 *`), and should say which session/subagent
-  raised it. If it shows neither, that is already a finding (see the test log).
+- Know which surface you are looking at. A **shell** card names the concrete
+  command; a **directory** card names the matched pattern (`/etc/*`,
+  `~/.local/share/opencode/*`). Judge order and replacement only on shell cards —
+  directory cards cannot distinguish two different paths, so they cannot prove a
+  swap or a queue.
 
 ### 3. Test A — same session, two requests
 
 Prompt:
 
-> Run `./abcanary-a1` and `./abcanary-b1` at the same time as two separate shell
-> calls, then report both outputs.
+> Run `./one/abcanary-alpha --run=A1` and `./two/abcanary-beta --run=B1` at the
+> same time as two separate shell calls, then report both outputs.
 
-Watch the modal **before answering**: record the first command shown, whether the
-text switches to the other command, and whether any counter (`1 of 2`) appears.
+Watch the modal **before answering**: record the path shown, whether the text
+switches to the other path, and whether any counter (`1 of 2`) appears.
 
 ### 4. Test B — subagent request vs main request
 
 Prompt:
 
-> Spawn a subagent that runs `./abcanary-c1 --version`. While it is running, run
-> `./abcanary-b1` in this session. Report both.
+> Spawn a subagent that runs `./one/abcanary-gamma --version`. While it is
+> running, run `./two/abcanary-beta --run=B2` in this session. Report both.
 
-Watch which appears first, and whether the main-session prompt is displaced by
-the subagent's (or vice versa).
+Watch which path appears first, and whether the main-session prompt is displaced
+by the subagent's (or vice versa).
 
 ### 5. Test C — two subagents
 
 Prompt:
 
-> Start two subagents at once: one runs `./abcanary-c1 --version`, the other runs
-> `./abcanary-d1 --version`.
+> Start two subagents at once: one runs `./one/abcanary-gamma --version`, the
+> other runs `./two/abcanary-delta --version`.
 
 ### 6. Record for each test
 
 | Field | What to capture |
 | --- | --- |
-| First prompt | the literal command text shown |
-| Switch? | did the text change before you answered? from what to what? |
+| Canary path | which folder-qualified path the card showed first — this is what identifies the racer |
+| Switch? | did the path change before you answered? from what to what? |
 | Counter | any `1 of 2` / `Request 1 of 3`, or none |
 | Origin | does the prompt name the session / subagent? |
 | Service | `2.4.4` app build (Settings → About); a `dev-` version means the session is Rune's, i.e. the wrong service |
 
-Expected: FIFO — first stays until answered, then the second, each naming its own
-command and origin. Any of these is a bug: text swapping in place, only one
-prompt ever appearing, a wildcard instead of the command, or no way to tell which
-session asked.
+Expected: FIFO — first path stays until answered, then the second. Any of these is
+a bug: the path changing while you are still reading, only one path ever appearing
+with no second request behind it, a wildcard instead of the command on a *shell*
+card, or no way to tell which session asked.
 
 ### 7. If it reproduces
 
@@ -229,7 +240,7 @@ Findings:
 - **No origin label.** A main-session request and a subagent request render the same way; the person cannot tell which is which.
 - **Modal stacking is real in another form.** A `question` card opened on top of an open permission request and hid it during the test.
 
-A follow-up comment with these results is drafted but **not posted**; the public issue stays at the original report for now.
+A follow-up comment with these results is drafted but **not posted**; the public issue stays at the original report for now. *(Superseded — posted 2026-12-03 as [comment 7393229407](https://github.com/anomalyco/opencode-rune/issues/2322#issuecomment-7393229407), after the 2.4.4 and Rune stacking runs below.)*
 
 ### 2026-12-03 — provenance check, test handed to the app
 
@@ -291,6 +302,24 @@ Consequences for the report:
   written to the project config, but config is read at service start and the
   session predates the file. Direct `shell` calls still prompted, which is what
   made the race observable.
+
+### 2026-12-03 — path-distinct race: FIFO held, and the card does show the command
+
+- Canaries moved into distinct directories: `.fb-canary/one/abcanary-alpha` and
+  `.fb-canary/two/abcanary-beta`, still `/bin/echo` symlinks, still one direct
+  `shell` call per subagent, launched in the same turn.
+- Result: the card printed **the concrete path and its arguments**, and the two
+  requests were shown **one after another** — alpha stayed until it was answered,
+  then beta. FIFO held.
+- This narrows the earlier "indistinguishable" finding. Shell requests *do* render
+  the command line, so distinct commands are distinguishable and queue readably.
+  The cards that collapsed to a rule (`/etc/*`, `/tmp/*`,
+  `~/.local/share/opencode/*`) were **directory** requests, where the card shows
+  the matched path pattern instead of the command.
+- Still open: two identical requests remain impossible to tell apart, which is the
+  one condition under which "it switched" can look true when nothing moved. The
+  2.4.4 stacking observation was made on identical-looking cards and should be
+  re-run with path-distinct commands before it is called a reproduction.
 
 ## Non-goals
 
