@@ -321,6 +321,36 @@ Consequences for the report:
   2.4.4 stacking observation was made on identical-looking cards and should be
   re-run with path-distinct commands before it is called a reproduction.
 
+### 2026-12-03 — approval order audit: later requests approved first
+
+Evidence for the "I answered them in order" complaint, from the local session
+store (`~/.local/share/opencode/opencode.db`, `session_part`). Method: for direct
+`shell` calls in subagent sessions, `ran` is stamped when the call starts and
+`completed` after approval and exit, so for instant commands (`echo`,
+`curl --version`) `completed - ran` is the approval wait. Only pairs raised
+within 3 s of each other, from different child sessions, both held >3 s (a human
+was present) are counted.
+
+| Pair | Raised apart | Held | Finished apart | Approved first |
+| --- | --- | --- | --- | --- |
+| `c2` / `d2` | 1268 ms | 8.5 s / 6.0 s | 1305 ms | **`d2` (later)** |
+| `e1` / `f1` | 1454 ms | 6.9 s / 4.7 s | 957 ms | **`f1` (later)** |
+| `e2` / `f2` | 7 ms | 5.9 s / 5.3 s | 669 ms | `f2` (later) |
+| `two` / `one` | 162 ms | 3.8 s / 4.7 s | 1110 ms | `two` (first) |
+| `two` / `one` | 518 ms | 23.1 s / 25.8 s | 3096 ms | `two` (first) |
+| `alpha` / `beta` | 467 ms | 9.0 s / 11.8 s | 3187 ms | `alpha` (first) |
+
+**3 of 6 pairs: the later request was approved and finished first**, by 0.7–1.3 s.
+That is long enough to be a separate decision, short enough to be a person
+clicking whatever card is in front of them — consistent with the newer request
+occupying the top of the stack.
+
+Caveats: completion time is a proxy for approval, valid only for instant
+commands; 46 subagent sessions ran today but only 15 made direct `shell` calls,
+because Code Mode paths leave no per-call row. No pair finished within 400 ms of
+the other while being raised >500 ms apart, so this is not evidence of one click
+releasing two requests — it is sequential approval in the wrong order.
+
 ## Non-goals
 
 Changing which requests are raised, or auto-answering anything without a click.
