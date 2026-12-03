@@ -10,7 +10,7 @@
 | **Area** | opencode (Rune) · permissions / approvals |
 | **Type** | bug |
 | **Status** | `filed` |
-| **Repro target** | opencode (Electron) `2.4.4` · bundled CLI `opencode v2.4.4` — run pending |
+| **Repro target** | opencode (Electron) `2.4.4` · bundled CLI `opencode v2.4.4` — reproduced 2026-12-03 as stacked cards |
 | **Environment** | [`fb-003-permission-modal-fifo.env.json`](fb-003-permission-modal-fifo.env.json) |
 
 **Filed:** [#2322 — Permission modal replaces the open request instead of queueing it](https://github.com/anomalyco/opencode-rune/issues/2322) (refiled from the Electron report, [#68056](https://github.com/anomalyco/opencode/issues/68056), after confirming the client was Rune)
@@ -31,6 +31,16 @@ which request the buttons currently apply to.
 That is a correctness problem, not just an annoyance: **Allow once** is a
 decision about a specific command, and a modal that silently changes its payload
 makes it possible to approve the wrong thing.
+
+## Screenshot
+
+![timeline listing Canary subagent 1 and Canary subagent 2 as started, a single "Read 1 file", then both completed](images/fb-003-rune-subagents-timeline.png)
+
+The race setup on the Rune build: both canary subagents start in the same turn and
+finish. The two permission cards that stacked over each other during this run are
+not listed in the timeline at all, so it cannot be used afterwards to reconstruct
+order, or even that a request was pending — the evidence for the stacking is the
+modal itself, not this list.
 
 ## Expected behaviour
 
@@ -188,6 +198,9 @@ enough to turn this from "unconfirmed" into a minimal repro.
 - Answering a modal always resolves the request currently displayed, never a
   queued one.
 - Counter reflects the true number of pending requests for that session.
+- No second permission surface ever occludes the open one: a request arriving while
+  another is displayed must not cover it, and the person must never have to dismiss
+  an unrelated card to find a pending one.
 
 ## Open questions
 
@@ -238,6 +251,46 @@ which this session cannot reach (separate service, separate session store). The
 canary workspace, the three prompts and a fillable observation table are staged
 at `~/fb-repro/REPRO.md`, with Code Mode off as a precondition so nested calls
 cannot skip the prompt. Status stays `filed` until that run reports back.
+
+### 2026-12-03 — Electron 2.4.4, two subagents: reproduced as stacking
+
+The app-created session reported `2.4.4` in Settings → About, so this is the
+first result from the service the issue is actually filed against.
+
+Setup: two subagents asked for permission at nearly the same time (the Test C
+shape), canaries in the workspace. Result: **the two cards stacked** — the second
+request rendered over the first and hid it. This was not a text swap inside one
+card.
+
+Consequences for the report:
+
+- The defect class holds on 2.4.4, with a different mechanism than the filing's
+  wording. "Replaces the open request" understates it: the earlier request stays
+  pending but becomes **invisible**, and nothing on screen says another request
+  exists underneath.
+- The queue counter matters more than it looked: without one, a person cannot
+  know the hidden card is there.
+- Still unrecorded: whether the covered request survives and is answerable once
+  the top card is dismissed, and what the top card actually displayed (command vs
+  rule). Both go in the next observation.
+
+### 2026-12-03 — Rune retest, two subagents: stacking reproduces
+
+- Session: Rune `0.0.0-dev-528` (the `dev-1391` service).
+- Setup: canaries as symlinks to `/bin/echo`, called with **distinct args** so the
+  request text would name the racer: `./.fb-canary/abcanary-one --who=subagent-1
+  --run=A1` and `./.fb-canary/abcanary-two --who=subagent-2 --run=A2`, one per
+  subagent, launched in the same turn.
+- Observed: **two cards stacked**, one covering the other — the same failure as
+  2.4.4, now on the Rune build.
+- The open card showed **neither the canary path nor the `--who`/`--run` args**, so
+  neither the command nor the requester was identifiable. Giving each request a
+  unique invocation does not fix attribution while the card renders the matched
+  rule instead of the request.
+- Code Mode was not actually off for this run: a `tool.use: execute` deny was
+  written to the project config, but config is read at service start and the
+  session predates the file. Direct `shell` calls still prompted, which is what
+  made the race observable.
 
 ## Non-goals
 
