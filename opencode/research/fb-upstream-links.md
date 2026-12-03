@@ -24,10 +24,38 @@ FB-004  [#48411](https://github.com/anomalyco/opencode/issues/48411) `open` · [
 
 ## Duplication verdicts
 
-- **FB-001 — not a duplicate.** #59623 already asks for session / project / global persistence, so filing that much again would be noise; the approval-count trigger, the "10/10 accepted" hint, and the proposed-widening UX are not covered anywhere. File as an extension that references #59623 and #61465.
-- **FB-002 — effectively a duplicate of #15497.** Same modal, same overflow, same heredoc repro; it was closed NOT_PLANNED with an unmerged fix (#15499). Prefer a comment/reopen request with the current screenshot and version over a new issue; only file fresh if it still reproduces on the current desktop build after the dock-height work.
-- **FB-003 — partially covered; file narrowly.** #63838 + #64010 cover "a new request must not replace the one being answered" for the subagent case and are essentially the same contract. FB-003's distinct, still-unfiled parts are the same-session FIFO ordering guarantee, the `Request 1 of 3` counter, and the no-focus/scroll-reset requirement on desktop. Frame it as the remaining slice, not as a re-report.
-- **FB-004 — not a duplicate.** #48411 owns "add a sandbox"; #54008 is a bypass bug report that was closed without action. Argument-aware classification (`-c` / `-e` / heredoc / stdin vs `script.py`), capability-scoped recipe tools with typed schemas and hashes, and per-tool network/read/write declarations are all unfiled. This is the entry with the least prior art.
+### FB-001
+
+**Not a duplicate.** #59623 already asks for session / project / global
+persistence, so filing that much again would be noise; the approval-count
+trigger, the "10/10 accepted" hint, and the proposed-widening UX are not covered
+anywhere. **Action:** file as an extension that references #59623, #61465 and
+#49165.
+
+### FB-002
+
+**Effectively a duplicate of #15497.** Same modal, same overflow, same heredoc
+repro; it was closed NOT_PLANNED with an unmerged fix (#15499). **Action:**
+comment on #15497 with the current screenshot and version to request a re-open,
+rather than filing a new issue.
+
+### FB-003
+
+**Partially covered; file narrowly.** #63838 + #64010 cover "a new request must
+not replace the one being answered" for the subagent case and are essentially
+the same contract. FB-003's distinct, still-unfiled parts are the same-session
+FIFO ordering guarantee, the `Request 1 of 3` counter, and the
+no-focus/scroll-reset requirement on desktop. **Action:** file it as the
+remaining slice, not as a re-report.
+
+### FB-004
+
+**Not a duplicate.** #48411 owns "add a sandbox"; #54008 is a bypass bug report
+that was closed without action. Argument-aware classification (`-c` / `-e` /
+heredoc / stdin vs `script.py`), capability-scoped recipe tools with typed
+schemas and hashes, and per-tool network/read/write declarations are all
+unfiled. **Action:** keep the local draft only; no upstream filing at this
+time.
 
 ## JSON evidence
 
