@@ -24,7 +24,8 @@ were on. See [`env.schema.json`](env.schema.json).
 | [FB-004](fb-004-capability-recipe-tools.md) | opencode 2.4.2 | feature request | Capability-scoped recipe tools + argument-aware rules instead of approving a whole interpreter | draft | [![#48411][b8]][l8] [![#54008][b9]][l9] [![#64093][b10]][l10] | [verdict](research/fb-upstream-links.md#fb-004) | — |
 | [FB-005](fb-005-find-does-not-scroll-to-match.md) | opencode (Rune) 0.0.0-dev-528 | bug | Cmd+F find bar does not scroll the view to the active match | draft | [![#627][b11]][l11] [![#656][b12]][l12] | — | <img src="images/fb-005-find-not-scrolling.png" width="240" alt="find bar showing 1/2 for approve while the viewport stays on unrelated content"> |
 | [FB-006](fb-006-pinned-sessions-not-in-needs-attention.md) | opencode (Rune) 0.0.0-dev-528 | bug | Pinned sessions never appear in the Needs attention group | draft | [![#982][b13]][l13] [![#1189][b14]][l14] [![#65961][b15]][l15] | — | <img src="images/fb-006-pinned-sessions.png" width="240" alt="sidebar Recent list with pinned sessions and no Needs attention section"> |
-| [FB-007](fb-007-hard-deny-malformed-permission-requests.md) | opencode 2.4.2 | feature request | Hard-deny malformed permission requests, especially `*` read escalations | draft | [![#65467][b16]][l16] [![#47902][b17]][l17] [![#63075][b18]][l18] | — | — |
+| [FB-007](fb-007-hard-deny-malformed-permission-requests.md) | opencode 2.4.2 | feature request | Hard-deny malformed permission requests, especially `*` read escalations | commented | [![#65467][b16]][l16] [![#67371][b22]][l22] [![#47902][b17]][l17] [![#63075][b18]][l18] | — | <img src="images/fb-007-bare-star-read-prompt.png" width="240" alt="Read request for one .env.json path offering a single asterisk as the only Won't ask again for rule, with Always Allow as the primary button"> |
+| [FB-008](fb-008-always-allow-widens-rm-to-star.md) | opencode 2.4.2 | bug | `Always Allow` widens one specific `rm` into `rm *` and fans a compound line into six rules | commented | [![#64627][b23]][l23] [![#65467][b16]][l16] [![#61441][b24]][l24] | — | — |
 
 Upstream chips are [shields.io](https://shields.io) badges: the number is the issue/PR,
 the colour and text are its **live** GitHub state. Tokens seen here:
@@ -83,10 +84,16 @@ the colour and text are its **live** GitHub state. Tokens seen here:
 [l20]: https://github.com/anomalyco/opencode/issues/68056
 [b21]: https://img.shields.io/github/issues/detail/state/anomalyco/opencode-rune/2322?style=flat-square&label=%232322&logo=github
 [l21]: https://github.com/anomalyco/opencode-rune/issues/2322
+[b22]: https://img.shields.io/github/issues/detail/state/anomalyco/opencode/67371?style=flat-square&label=%2367371&logo=github
+[l22]: https://github.com/anomalyco/opencode/issues/67371
+[b23]: https://img.shields.io/github/issues/detail/state/anomalyco/opencode/64627?style=flat-square&label=%2364627&logo=github
+[l23]: https://github.com/anomalyco/opencode/issues/64627
+[b24]: https://img.shields.io/github/issues/detail/state/anomalyco/opencode/61441?style=flat-square&label=%2361441&logo=github
+[l24]: https://github.com/anomalyco/opencode/issues/61441
 
 Status values: `draft` → `filed` (issue linked) → `accepted` / `declined` / `shipped`, plus `commented` (a re-open request on an existing issue, no new issue).
 
 ---
 
-Detail pages: [FB-001](fb-001-permission-prompts-remember-the-answer.md) · [FB-002](fb-002-scrollable-permission-panel.md) · [FB-003](fb-003-permission-modal-fifo.md) · [FB-004](fb-004-capability-recipe-tools.md).
+Detail pages: [FB-001](fb-001-permission-prompts-remember-the-answer.md) · [FB-002](fb-002-scrollable-permission-panel.md) · [FB-003](fb-003-permission-modal-fifo.md) · [FB-004](fb-004-capability-recipe-tools.md) · [FB-005](fb-005-find-does-not-scroll-to-match.md) · [FB-006](fb-006-pinned-sessions-not-in-needs-attention.md) · [FB-007](fb-007-hard-deny-malformed-permission-requests.md) · [FB-008](fb-008-always-allow-widens-rm-to-star.md).
 Supporting notes live in [`research/`](research/).
