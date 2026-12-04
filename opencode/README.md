@@ -26,6 +26,7 @@ were on. See [`env.schema.json`](env.schema.json).
 | [FB-006](fb-006-pinned-sessions-not-in-needs-attention.md) | opencode (Rune) 0.0.0-dev-528 | bug | Pinned sessions never appear in the Needs attention group | draft | [![#982][b13]][l13] [![#1189][b14]][l14] [![#65961][b15]][l15] | — | <img src="images/fb-006-pinned-sessions.png" width="240" alt="sidebar Recent list with pinned sessions and no Needs attention section"> |
 | [FB-007](fb-007-hard-deny-malformed-permission-requests.md) | opencode 2.4.2 | feature request | Hard-deny malformed permission requests, especially `*` read escalations | commented | [![#65467][b16]][l16] [![#67371][b22]][l22] [![#47902][b17]][l17] [![#63075][b18]][l18] | — | <img src="images/fb-007-bare-star-read-prompt.png" width="240" alt="Read request for one .env.json path offering a single asterisk as the only Won't ask again for rule, with Always Allow as the primary button"> |
 | [FB-008](fb-008-always-allow-widens-rm-to-star.md) | opencode 2.4.2 | bug | `Always Allow` widens one specific `rm` into `rm *` and fans a compound line into six rules | commented | [![#64627][b23]][l23] [![#65467][b16]][l16] [![#61441][b24]][l24] | — | — |
+| [FB-009](fb-009-mobile-attachment-has-no-path.md) | opencode (iOS) | bug | A phone-attached image has no path, so it cannot be used by tools | draft | [![#67340][b25]][l25] | — | — |
 
 Upstream chips are [shields.io](https://shields.io) badges: the number is the issue/PR,
 the colour and text are its **live** GitHub state. Tokens seen here:
@@ -90,6 +91,8 @@ the colour and text are its **live** GitHub state. Tokens seen here:
 [l23]: https://github.com/anomalyco/opencode/issues/64627
 [b24]: https://img.shields.io/github/issues/detail/state/anomalyco/opencode/61441?style=flat-square&label=%2361441&logo=github
 [l24]: https://github.com/anomalyco/opencode/issues/61441
+[b25]: https://img.shields.io/github/issues/detail/state/anomalyco/opencode/67340?style=flat-square&label=%2367340&logo=git-pull-request
+[l25]: https://github.com/anomalyco/opencode/pull/67340
 
 Status values: `draft` → `filed` (issue linked) → `accepted` / `declined` / `shipped`, plus `commented` (a re-open request on an existing issue, no new issue).
 
