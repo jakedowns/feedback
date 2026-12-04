@@ -5,8 +5,8 @@
 | Field | Value |
 | --- | --- |
 | **Package** | opencode (iOS) |
-| **Version** | `null` — see sidecar |
-| **Build** | `null` — see sidecar |
+| **Version** | 1.0.178 |
+| **Build** | 178 |
 | **Area** | opencode · composer / attachments |
 | **Type** | bug |
 | **Status** | `filed` |
