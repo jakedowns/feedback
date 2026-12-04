@@ -9,10 +9,12 @@
 | **Build** | `null` — see sidecar |
 | **Area** | opencode · composer / attachments |
 | **Type** | bug |
-| **Status** | `draft` |
+| **Status** | `filed` |
 | **Environment** | [`fb-009-mobile-attachment-has-no-path.env.json`](fb-009-mobile-attachment-has-no-path.env.json) |
 
-**Upstream:** [![#67340](https://img.shields.io/github/issues/detail/state/anomalyco/opencode/67340?style=flat-square&label=%2367340&logo=git-pull-request)](https://github.com/anomalyco/opencode/pull/67340)
+**Filed:** [opencode-mobile#4](https://github.com/anomalyco/opencode-mobile/issues/4) — iOS-only surface, so it belongs in the mobile repo rather than core.
+
+**Upstream:** [![#4](https://img.shields.io/github/issues/detail/state/anomalyco/opencode-mobile/4?style=flat-square&label=%234&logo=github)](https://github.com/anomalyco/opencode-mobile/issues/4) [![#67340](https://img.shields.io/github/issues/detail/state/anomalyco/opencode/67340?style=flat-square&label=%2367340&logo=git-pull-request)](https://github.com/anomalyco/opencode/pull/67340)
 
 ---
 
@@ -110,9 +112,11 @@ Synchronising attachments to the client, or replacing inline/vision delivery.
 
 ## Upstream check
 
-`gh search issues --include-prs` in `anomalyco/opencode`, queries: `image
+`gh search issues --include-prs` in `anomalyco/opencode` (queries: `image
 attachment`, `attached image not saved`, `paste image path`, `ios attachment`,
-`attachment file tools`.
+`attachment file tools`) and `anomalyco/opencode-mobile` (queries: `image
+attachment`, `attachment path`, `screenshot file`, `airdrop`, `attachment tools`).
+The mobile repo has three issues today; none of them is this.
 
 | Issue | State | Relationship |
 | --- | --- | --- |
@@ -121,10 +125,11 @@ attachment`, `attached image not saved`, `paste image path`, `ios attachment`,
 | [#64730](https://github.com/anomalyco/opencode/issues/64730) | open | Keep image attachments inline at their position in the composer. |
 | [#64273](https://github.com/anomalyco/opencode/issues/64273) | open | Forward image attachments to child sessions — same missing handle, in subagents. |
 | [#61229](https://github.com/anomalyco/opencode/issues/61229) | open | Remote sessions show filenames instead of thumbnails — evidence that remote attachment state is already partly lossy. |
+| [opencode-mobile#3](https://github.com/anomalyco/opencode-mobile/issues/3) | open | Permission sheet steals focus and puts `Always Allow` under the composer — adjacent: both are desktop surfaces adapted to the phone. |
+| [opencode-mobile#4](https://github.com/anomalyco/opencode-mobile/issues/4) | open | **This entry, filed.** |
 
-**Verdict:** not filed — local record only. Closest is #67340, which scopes itself to
-server-accessible paths; a comment there is the natural place to raise the mobile
-half.
+**Verdict:** filed in `opencode-mobile` as #4. #67340 is the core half and scopes
+itself to server-accessible paths; #4 is the phone half it declines.
 
 ---
 
