@@ -9,14 +9,16 @@
 | **Build** | not recorded |
 | **Area** | opencode (mobile) · permissions / approvals |
 | **Type** | feature request |
-| **Status** | `draft` |
+| **Status** | `filed` |
 | **Environment** | [`fb-013-always-allow-risk-levels.env.json`](fb-013-always-allow-risk-levels.env.json) |
 
-**Upstream:** [![mobile#3](https://img.shields.io/github/issues/detail/state/anomalyco/opencode-mobile/3?style=flat-square&label=mobile%233&logo=github)](https://github.com/anomalyco/opencode-mobile/issues/3) [![#64627](https://img.shields.io/github/issues/detail/state/anomalyco/opencode/64627?style=flat-square&label=%2364627&logo=github)](https://github.com/anomalyco/opencode/issues/64627) [![#65467](https://img.shields.io/github/issues/detail/state/anomalyco/opencode/65467?style=flat-square&label=%2365467&logo=git-pull-request)](https://github.com/anomalyco/opencode/pull/65467) [![#66159](https://img.shields.io/github/issues/detail/state/anomalyco/opencode/66159?style=flat-square&label=%2366159&logo=github)](https://github.com/anomalyco/opencode/issues/66159) [![#49165](https://img.shields.io/github/issues/detail/state/anomalyco/opencode/49165?style=flat-square&label=%2349165&logo=github)](https://github.com/anomalyco/opencode/issues/49165) [![#47369](https://img.shields.io/github/issues/detail/state/anomalyco/opencode/47369?style=flat-square&label=%2347369&logo=git-pull-request)](https://github.com/anomalyco/opencode/pull/47369)
+**Upstream:** [![mobile#10](https://img.shields.io/github/issues/detail/state/anomalyco/opencode-mobile/10?style=flat-square&label=mobile%2310&logo=github)](https://github.com/anomalyco/opencode-mobile/issues/10) [![mobile#3](https://img.shields.io/github/issues/detail/state/anomalyco/opencode-mobile/3?style=flat-square&label=mobile%233&logo=github)](https://github.com/anomalyco/opencode-mobile/issues/3) [![#64627](https://img.shields.io/github/issues/detail/state/anomalyco/opencode/64627?style=flat-square&label=%2364627&logo=github)](https://github.com/anomalyco/opencode/issues/64627) [![#65467](https://img.shields.io/github/issues/detail/state/anomalyco/opencode/65467?style=flat-square&label=%2365467&logo=git-pull-request)](https://github.com/anomalyco/opencode/pull/65467) [![#66159](https://img.shields.io/github/issues/detail/state/anomalyco/opencode/66159?style=flat-square&label=%2366159&logo=github)](https://github.com/anomalyco/opencode/issues/66159) [![#49165](https://img.shields.io/github/issues/detail/state/anomalyco/opencode/49165?style=flat-square&label=%2349165&logo=github)](https://github.com/anomalyco/opencode/issues/49165) [![#47369](https://img.shields.io/github/issues/detail/state/anomalyco/opencode/47369?style=flat-square&label=%2347369&logo=git-pull-request)](https://github.com/anomalyco/opencode/pull/47369)
 
-**Filing:** local draft only — deliberately not posted. Related local entries:
-[FB-008](fb-008-always-allow-widens-rm-to-star.md) (the widening bug) and
-[FB-010](fb-010-permission-sheet-steals-focus.md) (the sheet stealing focus).
+**Filing:** filed as [mobile#10](https://github.com/anomalyco/opencode-mobile/issues/10) on
+2026-12-05; the narrow/widen half was also raised as a
+[comment on opencode#66159](https://github.com/anomalyco/opencode/issues/66159#issuecomment-7442316800).
+Related local entries: [FB-008](fb-008-always-allow-widens-rm-to-star.md) (the widening bug)
+and [FB-010](fb-010-permission-sheet-steals-focus.md) (the sheet stealing focus).
 
 **Absorbed:** FB-014 (the Broad↔Specific slider draft, written 2026-12-05) is folded in
 here as *Proposal B* — it is the same sheet, the same decision, and splitting the "what
@@ -186,10 +188,11 @@ Core has the same asks in two open issues and one merged precedent:
 | [#59623](https://github.com/anomalyco/opencode/issues/59623) | open | session / project / global persistence | the orthogonal axis |
 
 So neither proposal is a new problem at the core level: B is the mobile interaction for
-#66159 and #49165, and A is a presentation layer nobody has filed. **Recommended action:**
-file the combined mobile ask, and separately comment on #66159 with the four-stop mock if
-maintainers want the ladder to come from the server (it should, so TUI, desktop and mobile
-show the same stops).
+#66159 and #49165, and A is a presentation layer nobody has filed. **Action taken:** the
+combined ask is [mobile#10](https://github.com/anomalyco/opencode-mobile/issues/10), and the
+ladder-from-the-server point is a
+[comment on #66159](https://github.com/anomalyco/opencode/issues/66159#issuecomment-7442316800),
+so the stops can be shared by TUI, desktop and mobile rather than reinvented per client.
 
 ## Open questions
 

@@ -1,6 +1,7 @@
-# FB-013 issue draft — NOT POSTED
+# FB-013 issue — POSTED as anomalyco/opencode-mobile#10
 
-Target: `anomalyco/opencode-mobile`. Folded entry includes the former FB-014 slider.
+Posted 2026-12-05: https://github.com/anomalyco/opencode-mobile/issues/10
+The folded entry includes the former FB-014 slider.
 
 ---
 

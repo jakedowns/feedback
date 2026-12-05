@@ -1,4 +1,6 @@
-# Comment draft for anomalyco/opencode#66159 — NOT POSTED
+# Comment on anomalyco/opencode#66159 — POSTED
+
+Posted 2026-12-05: https://github.com/anomalyco/opencode/issues/66159#issuecomment-7442316800
 
 ---
 

@@ -30,7 +30,7 @@ were on. See [`env.schema.json`](env.schema.json).
 | [FB-010](fb-010-permission-sheet-steals-focus.md) | opencode (iOS) 1.0.178 | bug | Interrupting sheets (permission and question) must not steal focus from the composer | filed | [![mobile#3][b27]][l27] [![#52767][b34]][l34] [![#53957][b31]][l31] [![#68316][b35]][l35] [![#45304][b36]][l36] | [verdict](research/fb-010-upstream-links.md) | — |
 | [FB-011](fb-011-question-answers-cannot-carry-media.md) | opencode 2.4.2 | feature request | A question answer cannot carry an image | commented | [![#49404][b28]][l28] | — | — |
 | [FB-012](fb-012-time-boxed-questions.md) | opencode 2.4.2 | feature request | Time-boxed questions: proceed with a default, or fork the alternatives | filed | [![#68470][b30]][l30] [![#53957][b31]][l31] [![#57450][b32]][l32] [![#59655][b33]][l33] [comment](https://github.com/anomalyco/opencode/issues/53957#issuecomment-7437795065) | — | — |
-| [FB-013](fb-013-always-allow-risk-levels.md) | opencode (mobile) | feature request | `Always Allow` should label each rule's risk and let you choose how broad it is | draft | [![mobile#3][b27]][l27] [![#66159][b37]][l37] [![#49165][b38]][l38] [![#47369][b39]][l39] [![#64627][b23]][l23] [![#65467][b16]][l16] | — | <img src="images/fb-013-always-allow-slider.jpg" width="240" alt="Four mock panels of the Always Allow sheet with a Broad-Specific slider, saving gh *, gh api *, a repository-scoped pattern, or the issue-scoped pattern"> |
+| [FB-013](fb-013-always-allow-risk-levels.md) | opencode (mobile) | feature request | `Always Allow` should label each rule's risk and let you choose how broad it is | filed | [![mobile#10][b40]][l40] [comment](https://github.com/anomalyco/opencode/issues/66159#issuecomment-7442316800) [![mobile#3][b27]][l27] [![#66159][b37]][l37] [![#49165][b38]][l38] [![#47369][b39]][l39] [![#64627][b23]][l23] [![#65467][b16]][l16] | — | <img src="images/fb-013-always-allow-slider.jpg" width="240" alt="Four mock panels of the Always Allow sheet with a Broad-Specific slider, saving gh *, gh api *, a repository-scoped pattern, or the issue-scoped pattern"> |
 | [FB-014](fb-014-always-allow-granularity-slider.md) | opencode (mobile) | feature request | *Merged into FB-013* — Broad↔Specific slider over the rule `Always Allow` is about to save | merged | — | — | — |
 
 Upstream chips are [shields.io](https://shields.io) badges: the number is the issue/PR,
@@ -126,6 +126,8 @@ the colour and text are its **live** GitHub state. Tokens seen here:
 [l38]: https://github.com/anomalyco/opencode/issues/49165
 [b39]: https://img.shields.io/github/issues/detail/state/anomalyco/opencode/47369?style=flat-square&label=%2347369&logo=git-pull-request
 [l39]: https://github.com/anomalyco/opencode/pull/47369
+[b40]: https://img.shields.io/github/issues/detail/state/anomalyco/opencode-mobile/10?style=flat-square&label=mobile%2310&logo=github
+[l40]: https://github.com/anomalyco/opencode-mobile/issues/10
 
 Status values: `draft` → `filed` (issue linked) → `accepted` / `declined` / `shipped`, plus `commented` (a re-open request on an existing issue, no new issue).
 
