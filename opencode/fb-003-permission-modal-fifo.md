@@ -15,6 +15,8 @@
 
 **Filed:** [#2322 — Permission modal replaces the open request instead of queueing it](https://github.com/anomalyco/opencode-rune/issues/2322) (refiled from the Electron report, [#68056](https://github.com/anomalyco/opencode/issues/68056), after confirming the client was Rune)
 
+**Updates posted:** Electron 2.4.4 — [comment on #68056](https://github.com/anomalyco/opencode/issues/68056#issuecomment-7394068616) · Rune 0.0.0-dev-528 — [comment on #2322](https://github.com/anomalyco/opencode-rune/issues/2322#issuecomment-7394123062)
+
 **Upstream:** [![#63838](https://img.shields.io/github/issues/detail/state/anomalyco/opencode/63838?style=flat-square&label=%2363838&logo=github)](https://github.com/anomalyco/opencode/issues/63838) [![#64010](https://img.shields.io/github/issues/detail/state/anomalyco/opencode/64010?style=flat-square&label=%2364010&logo=git-pull-request)](https://github.com/anomalyco/opencode/pull/64010)
 
 ---
@@ -284,6 +286,9 @@ Consequences for the report:
 - Still unrecorded: whether the covered request survives and is answerable once
   the top card is dismissed, and what the top card actually displayed (command vs
   rule). Both go in the next observation.
+
+Source for this run (environment table, Code Mode setup, method, limits):
+[`research/fb-003-electron-results.md`](research/fb-003-electron-results.md).
 
 ### 2026-12-03 — Rune retest, two subagents: stacking reproduces
 

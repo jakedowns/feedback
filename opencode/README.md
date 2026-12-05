@@ -27,6 +27,11 @@ were on. See [`env.schema.json`](env.schema.json).
 | [FB-007](fb-007-hard-deny-malformed-permission-requests.md) | opencode 2.4.2 | feature request | Hard-deny malformed permission requests, especially `*` read escalations | commented | [![#65467][b16]][l16] [![#67371][b22]][l22] [![#47902][b17]][l17] [![#63075][b18]][l18] | — | <img src="images/fb-007-bare-star-read-prompt.png" width="240" alt="Read request for one .env.json path offering a single asterisk as the only Won't ask again for rule, with Always Allow as the primary button"> |
 | [FB-008](fb-008-always-allow-widens-rm-to-star.md) | opencode 2.4.2 | bug | `Always Allow` widens one specific `rm` into `rm *` and fans a compound line into six rules | commented | [![#64627][b23]][l23] [![#65467][b16]][l16] [![#61441][b24]][l24] | — | — |
 | [FB-009](fb-009-mobile-attachment-has-no-path.md) | opencode (iOS) | bug | A phone-attached image has no path, so it cannot be used by tools | filed | [![mobile#4][b26]][l26] [![#67340][b25]][l25] | — | — |
+| [FB-010](fb-010-permission-sheet-steals-focus.md) | opencode (iOS) 1.0.178 | bug | Interrupting sheets (permission and question) must not steal focus from the composer | filed | [![mobile#3][b27]][l27] [![#52767][b34]][l34] [![#53957][b31]][l31] [![#68316][b35]][l35] [![#45304][b36]][l36] | [verdict](research/fb-010-upstream-links.md) | — |
+| [FB-011](fb-011-question-answers-cannot-carry-media.md) | opencode 2.4.2 | feature request | A question answer cannot carry an image | commented | [![#49404][b28]][l28] | — | — |
+| [FB-012](fb-012-time-boxed-questions.md) | opencode 2.4.2 | feature request | Time-boxed questions: proceed with a default, or fork the alternatives | filed | [![#68470][b30]][l30] [![#53957][b31]][l31] [![#57450][b32]][l32] [![#59655][b33]][l33] [comment](https://github.com/anomalyco/opencode/issues/53957#issuecomment-7437795065) | — | — |
+| [FB-013](fb-013-always-allow-risk-levels.md) | opencode (mobile) | feature request | `Always Allow` should label each rule's risk and let you choose how broad it is | draft | [![mobile#3][b27]][l27] [![#66159][b37]][l37] [![#49165][b38]][l38] [![#47369][b39]][l39] [![#64627][b23]][l23] [![#65467][b16]][l16] | — | <img src="images/fb-013-always-allow-slider.jpg" width="240" alt="Four mock panels of the Always Allow sheet with a Broad-Specific slider, saving gh *, gh api *, a repository-scoped pattern, or the issue-scoped pattern"> |
+| [FB-014](fb-014-always-allow-granularity-slider.md) | opencode (mobile) | feature request | *Merged into FB-013* — Broad↔Specific slider over the rule `Always Allow` is about to save | merged | — | — | — |
 
 Upstream chips are [shields.io](https://shields.io) badges: the number is the issue/PR,
 the colour and text are its **live** GitHub state. Tokens seen here:
@@ -95,10 +100,36 @@ the colour and text are its **live** GitHub state. Tokens seen here:
 [l25]: https://github.com/anomalyco/opencode/pull/67340
 [b26]: https://img.shields.io/github/issues/detail/state/anomalyco/opencode-mobile/4?style=flat-square&label=%234&logo=github
 [l26]: https://github.com/anomalyco/opencode-mobile/issues/4
+[b27]: https://img.shields.io/github/issues/detail/state/anomalyco/opencode-mobile/3?style=flat-square&label=%233&logo=github
+[l27]: https://github.com/anomalyco/opencode-mobile/issues/3
+[b28]: https://img.shields.io/github/issues/detail/state/anomalyco/opencode/49404?style=flat-square&label=%2349404&logo=github
+[l28]: https://github.com/anomalyco/opencode/issues/49404
+[b29]: https://img.shields.io/github/issues/detail/state/anomalyco/opencode/51967?style=flat-square&label=%2351967&logo=git-pull-request
+[l29]: https://github.com/anomalyco/opencode/pull/51967
+[b30]: https://img.shields.io/github/issues/detail/state/anomalyco/opencode/68470?style=flat-square&label=%2368470&logo=github
+[l30]: https://github.com/anomalyco/opencode/issues/68470
+[b31]: https://img.shields.io/github/issues/detail/state/anomalyco/opencode/53957?style=flat-square&label=%2353957&logo=github
+[l31]: https://github.com/anomalyco/opencode/issues/53957
+[b32]: https://img.shields.io/github/issues/detail/state/anomalyco/opencode/57450?style=flat-square&label=%2357450&logo=github
+[l32]: https://github.com/anomalyco/opencode/issues/57450
+[b33]: https://img.shields.io/github/issues/detail/state/anomalyco/opencode/59655?style=flat-square&label=%2359655&logo=git-pull-request
+[l33]: https://github.com/anomalyco/opencode/pull/59655
+[b34]: https://img.shields.io/github/issues/detail/state/anomalyco/opencode/52767?style=flat-square&label=%2352767&logo=github
+[l34]: https://github.com/anomalyco/opencode/issues/52767
+[b35]: https://img.shields.io/github/issues/detail/state/anomalyco/opencode/68316?style=flat-square&label=%2368316&logo=git-pull-request
+[l35]: https://github.com/anomalyco/opencode/pull/68316
+[b36]: https://img.shields.io/github/issues/detail/state/anomalyco/opencode/45304?style=flat-square&label=%2345304&logo=github
+[l36]: https://github.com/anomalyco/opencode/issues/45304
+[b37]: https://img.shields.io/github/issues/detail/state/anomalyco/opencode/66159?style=flat-square&label=%2366159&logo=github
+[l37]: https://github.com/anomalyco/opencode/issues/66159
+[b38]: https://img.shields.io/github/issues/detail/state/anomalyco/opencode/49165?style=flat-square&label=%2349165&logo=github
+[l38]: https://github.com/anomalyco/opencode/issues/49165
+[b39]: https://img.shields.io/github/issues/detail/state/anomalyco/opencode/47369?style=flat-square&label=%2347369&logo=git-pull-request
+[l39]: https://github.com/anomalyco/opencode/pull/47369
 
 Status values: `draft` → `filed` (issue linked) → `accepted` / `declined` / `shipped`, plus `commented` (a re-open request on an existing issue, no new issue).
 
 ---
 
-Detail pages: [FB-001](fb-001-permission-prompts-remember-the-answer.md) · [FB-002](fb-002-scrollable-permission-panel.md) · [FB-003](fb-003-permission-modal-fifo.md) · [FB-004](fb-004-capability-recipe-tools.md) · [FB-005](fb-005-find-does-not-scroll-to-match.md) · [FB-006](fb-006-pinned-sessions-not-in-needs-attention.md) · [FB-007](fb-007-hard-deny-malformed-permission-requests.md) · [FB-008](fb-008-always-allow-widens-rm-to-star.md).
+Detail pages: [FB-001](fb-001-permission-prompts-remember-the-answer.md) · [FB-002](fb-002-scrollable-permission-panel.md) · [FB-003](fb-003-permission-modal-fifo.md) · [FB-004](fb-004-capability-recipe-tools.md) · [FB-005](fb-005-find-does-not-scroll-to-match.md) · [FB-006](fb-006-pinned-sessions-not-in-needs-attention.md) · [FB-007](fb-007-hard-deny-malformed-permission-requests.md) · [FB-008](fb-008-always-allow-widens-rm-to-star.md) · [FB-009](fb-009-mobile-attachment-has-no-path.md) · [FB-010](fb-010-permission-sheet-steals-focus.md) · [FB-011](fb-011-question-answers-cannot-carry-media.md) · [FB-012](fb-012-time-boxed-questions.md) · [FB-013](fb-013-always-allow-risk-levels.md) · [FB-014](fb-014-always-allow-granularity-slider.md).
 Supporting notes live in [`research/`](research/).

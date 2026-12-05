@@ -87,9 +87,12 @@ a least-privilege prompt exists to prevent.
 
 ## Screenshot
 
-— (not checked in). The offered-rule list quoted above is transcribed from the
-BLENDER session's mobile screenshot; the session id and the tool part are the
-citable evidence. The `*`-only `Read` prompt in
+![Always Allow sheet listing python3 *, echo *, grep *, head *, rm *, with duplicates and inconsistent highlight colours](images/fb-008-always-allow-risk.jpg)
+
+The offered-rule list quoted above, transcribed from the BLENDER session's mobile
+screenshot: `python3 *` and `rm *` sit in the same flat list as `echo *` and
+`grep *`, the list repeats `python3`/`echo`/`grep`, and the colouring is not a
+risk signal. The `*`-only `Read` prompt in
 [FB-007](fb-007-hard-deny-malformed-permission-requests.md) is the read-side
 variant of the same display.
 
